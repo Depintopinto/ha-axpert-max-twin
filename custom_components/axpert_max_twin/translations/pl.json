@@ -1,0 +1,139 @@
+{
+  "title": "Axpert MAX TWIN",
+  "config": {
+    "step": {
+      "user": {
+        "title": "USB HID - tylko do odczytu",
+        "description": "Eksperymentalny profil przechwyconej komunikacji. Zatrzymaj WatchPower i inne programy korzystające z USB.",
+        "data": {
+          "path": "Ścieżka Linux urządzenia hidraw",
+          "interval": "Interwał odpytywania (sekundy)"
+        }
+      }
+    },
+    "error": {
+      "invalid_path": "Podaj ścieżkę urządzenia w katalogu /dev/"
+    },
+    "abort": {
+      "already_configured": "To urządzenie jest już skonfigurowane"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Interwał odpytywania",
+        "description": "Nowy interwał zacznie obowiązywać po zapisaniu, bez ponownego uruchamiania Home Assistant.",
+        "data": {
+          "interval": "Interwał odpytywania (sekundy)"
+        }
+      }
+    },
+    "error": {
+      "invalid_interval": "Wprowadź wartość od 5 do 3600 sekund."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv1_current": {
+        "name": "Fotowoltaika - prąd PV1"
+      },
+      "pv1_voltage": {
+        "name": "Fotowoltaika - napięcie PV1"
+      },
+      "pv1_power": {
+        "name": "Fotowoltaika - moc ładowania PV1"
+      },
+      "pv2_current": {
+        "name": "Fotowoltaika - prąd PV2"
+      },
+      "pv2_voltage": {
+        "name": "Fotowoltaika - napięcie PV2"
+      },
+      "pv2_power": {
+        "name": "Fotowoltaika - moc ładowania PV2"
+      },
+      "load_power": {
+        "name": "Wyjście AC - moc czynna"
+      },
+      "battery_voltage": {
+        "name": "Akumulator - napięcie"
+      },
+      "battery_charge_current": {
+        "name": "Akumulator - prąd ładowania"
+      },
+      "battery_discharge_current": {
+        "name": "Akumulator - prąd rozładowania"
+      },
+      "battery_soc": {
+        "name": "Akumulator - poziom naładowania"
+      },
+      "mode": {
+        "name": "Ogólne - oryginalny kod trybu"
+      },
+      "output_voltage": {
+        "name": "Wyjście AC - napięcie"
+      },
+      "output_frequency": {
+        "name": "Wyjście AC - częstotliwość"
+      },
+      "load_apparent_power": {
+        "name": "Wyjście AC - moc pozorna"
+      },
+      "load_percent": {
+        "name": "Wyjście AC - procent obciążenia"
+      },
+      "output_current_calculated": {
+        "name": "Wyjście AC - obliczony prąd"
+      },
+      "power_factor_calculated": {
+        "name": "Wyjście AC - obliczony współczynnik mocy"
+      },
+      "solar_power_total": {
+        "name": "Fotowoltaika - całkowita obliczona moc ładowania"
+      },
+      "grid_voltage": {
+        "name": "Sieć - napięcie wejściowe"
+      },
+      "grid_frequency": {
+        "name": "Sieć - częstotliwość wejściowa"
+      },
+      "temperature": {
+        "name": "Ogólne - temperatura radiatora"
+      },
+      "operating_mode": {
+        "name": "Ogólne - tryb pracy",
+        "state": {
+          "power_on": "Włączony",
+          "standby": "Czuwanie",
+          "line": "Sieć",
+          "battery": "Akumulator",
+          "fault": "Awaria",
+          "shutdown": "Wyłączony",
+          "charge": "Ładowanie",
+          "bypass": "Bypass",
+          "eco": "Eco"
+        }
+      },
+      "alarm_state": {
+        "name": "Ogólne - stan alarmów i błędów",
+        "state": {
+          "normal": "Brak ostrzeżeń",
+          "warning": "Ostrzeżenie",
+          "fault": "Błąd",
+          "unknown": "Nierozpoznany"
+        },
+        "state_attributes": {
+          "active_warnings": {
+            "name": "Aktywne ostrzeżenia"
+          },
+          "uninterpreted_positions": {
+            "name": "Nierozpoznane pozycje ostrzeżeń"
+          }
+        }
+      },
+      "warning_raw": {
+        "name": "Ogólne - oryginalna ramka ostrzeżeń"
+      }
+    }
+  }
+}

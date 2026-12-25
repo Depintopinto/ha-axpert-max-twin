@@ -50,16 +50,17 @@ class AxpertSensor(CoordinatorEntity, SensorEntity):
 
     def __init__(self, coordinator, entry, definition):
         super().__init__(coordinator)
-        self.key, self._attr_name, self._attr_native_unit_of_measurement, self._attr_device_class = definition
+        self.key, _, self._attr_native_unit_of_measurement, self._attr_device_class = definition
+        self._attr_translation_key = self.key
         self._attr_unique_id = f'{entry.entry_id}_{self.key}'
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry.entry_id)},
                                            name='Axpert MAX TWIN', manufacturer='Voltronic Power')
         if self.key not in TEXT_KEYS:
             self._attr_state_class = SensorStateClass.MEASUREMENT
         if self.key == 'operating_mode':
-            self._attr_options = list(MODE_LABELS.values())
+            self._attr_options = list(MODE_LABELS.keys())
         if self.key == 'alarm_state':
-            self._attr_options = list(ALARM_LABELS.values())
+            self._attr_options = list(ALARM_LABELS.keys())
         if self.key == 'warning_raw':
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
             self._attr_entity_registry_enabled_default = False
@@ -72,12 +73,7 @@ class AxpertSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def native_value(self):
-        value = (self.coordinator.data or {}).get(self.key)
-        if self.key == 'operating_mode':
-            return MODE_LABELS.get(value, value)
-        if self.key == 'alarm_state':
-            return ALARM_LABELS.get(value, value)
-        return value
+        return (self.coordinator.data or {}).get(self.key)
 
     @property
     def extra_state_attributes(self):
